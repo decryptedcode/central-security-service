@@ -1,0 +1,11 @@
+package com.avinta.central_security_service.repository;
+
+import com.avinta.central_security_service.entity.AppUser;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.Optional;
+import java.util.UUID;
+
+public interface UserRepo extends JpaRepository<AppUser, UUID> {
+    Optional<AppUser> findByUsernameIgnoreCase(String username);
+}
